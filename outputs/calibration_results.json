@@ -1,0 +1,10 @@
+{
+  "raw_brier": 0.04948877063518989,
+  "calibrated_brier": 0.0478715280831818,
+  "selected_method": "sigmoid",
+  "threshold": 0.1431888869407906,
+  "precision": 0.6094771241830066,
+  "recall": 0.9395465994962217,
+  "f2": 0.8477272727272728,
+  "average_precision": 0.8759360464446679
+}
