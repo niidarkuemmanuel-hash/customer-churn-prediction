@@ -26,13 +26,15 @@ function Comparison({rows}) {
 }
 function Explorer({rows,locked}) {
  const defaultIndex=rows.findIndex(r=>r.threshold===locked.threshold);
+ const selectThreshold=(value)=>{const next=rows.findIndex(r=>Math.abs(r.threshold-value)<1e-10);if(next>=0)setIndex(next);};
  const [index,setIndex]=useState(defaultIndex);
  const r=rows[index]||locked;
  return <DataComponent id="threshold" queryId="scenarios" title="Retention campaign threshold" kind="table" sourceRows={[r]} displayRows={[r]}>
  <div className="threshold"><div className="threshold-head"><div><span className="muted">Alert threshold</span><strong>{(r.threshold*100).toFixed(2)}%</strong></div><button type="button" onClick={()=>setIndex(defaultIndex)}>Reset to locked threshold</button></div>
- <input aria-label="Churn probability alert threshold" type="range" min="0" max={rows.length-1} step="1" value={index} onChange={e=>setIndex(Number(e.target.value))}/>
+ <input aria-valuetext={(r.threshold*100).toFixed(2)+" percent"} aria-label="Churn probability alert threshold" type="range" min="0" max={rows.length-1} step="1" value={index} onChange={e=>setIndex(Number(e.target.value))}/>
  <div className="range-label"><span>0% · more alerts</span><span>100% · fewer alerts</span></div>
- <div className="scenario-kpis">{[["Flagged",num(r.flagged)],["Recall",pct(r.recall)],["Precision",pct(r.precision)],["F2",pct(r.f2)]].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}</div>
+ <div className="churn-presets" aria-label="Threshold presets">{[0,0.5,1].map(value=><button type="button" key={value} aria-pressed={r.threshold===value} onClick={()=>selectThreshold(value)}>{value*100}%</button>)}</div>
+ <div className="scenario-kpis" aria-live="polite">{[["Flagged",num(r.flagged)],["Recall",pct(r.recall)],["Precision",pct(r.precision)],["F2",pct(r.f2)]].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}</div>
  <Matrix r={r}/><p className="muted">Retrospective scenario, not a new model evaluation. The locked results above do not change. At a threshold with no predicted positives, precision uses zero.</p>
  </div></DataComponent>
 }
@@ -68,7 +70,7 @@ export function DashboardContent(){
  <DataComponent id="comparison" queryId="cv" title="Training cross-validation comparison" kind="chart" sourceRows={cv} displayRows={cv}><Comparison rows={cv}/><p className="muted">Five grouped folds; untuned candidate models. Compare like-for-like training scores, not final test metrics.</p></DataComponent>
  <DataComponent id="calibration" queryId="training" title="Tuning and probability calibration" kind="table" sourceRows={train} displayRows={train}><div className="quality-grid"><div><small>Training records</small><b>{num(t.train_records)}</b></div><div><small>Tuned CV average precision</small><b>{dec(t.tuned_ap)}</b></div><div><small>Raw OOF Brier</small><b>{t.raw_brier.toFixed(4)}</b></div><div><small>Calibrated OOF Brier</small><b>{t.calibrated_brier.toFixed(4)}</b></div></div><p className="muted">{t.candidates} candidates · sigmoid calibration · max depth {t.max_depth} · minimum leaf size {t.min_samples_leaf}. Lower Brier is better.</p></DataComponent>
  </Section>
- <Section id="workflow" title="Recommended retention workflow" columns={1}><DataComponent id="actions" queryId="locked" title="From predictions to decisions" variant="card" sourceRows={locked}><ol className="actions"><li><strong>Prioritize outreach.</strong> At the locked threshold, 134 of 629 records would enter the alert queue.</li><li><strong>Match intervention to risk.</strong> Use service follow-up and customer support rather than assuming every alert merits a discount.</li><li><strong>Measure incremental impact.</strong> Compare a pilot campaign against a randomized control; track retained customers, intervention costs and net benefit.</li></ol><p className="muted">Historical, single-provider dataset; no current customer identifiers, live scoring, causal savings or external validation. Identical predictor groups were kept together. No real campaign has been tested.</p></DataComponent></Section>
+ <Section id="workflow" title="Recommended retention workflow" columns={1}><DataComponent id="actions" queryId="locked" title="From predictions to decisions" variant="card" sourceRows={locked}><ol className="churn-workflow"><li><strong>Prioritize outreach.</strong> At the locked threshold, 134 of 629 records would enter the alert queue.</li><li><strong>Match intervention to risk.</strong> Use service follow-up and customer support rather than assuming every alert merits a discount.</li><li><strong>Measure incremental impact.</strong> Compare a pilot campaign against a randomized control; track retained customers, intervention costs and net benefit.</li></ol><p className="muted">Historical, single-provider dataset; no current customer identifiers, live scoring, causal savings or external validation. Identical predictor groups were kept together. No real campaign has been tested.</p></DataComponent></Section>
  <footer className="project-credit">Emmanuel Robertson · Business Analytics Portfolio · Source: UCI Iranian Churn dataset (DOI 10.24432/C5JW3Z), CC BY 4.0 · Aggregated saved model outputs</footer>
  </div>
 }

@@ -1,11 +1,11 @@
-# Customer Retention Intelligence — Emmanuel Robertson
+# Customer Retention Intelligence — Emmanuel Robertson (v2)
 
-Open `index.html` in a modern browser. The portable HTML contains all aggregate data and runtime assets; no Node server is needed. From the repository root, optionally use `python3 -m http.server 8000` and visit `http://localhost:8000/dashboard/`.
+Open `index.html` in a modern browser, not a static file preview. This revision sets the export status to complete and adds 0%, 50%, and 100% threshold preset buttons. The portable HTML contains all aggregate data and runtime assets; no Node server is needed. From the repository root, optionally use `python3 -m http.server 8000` and visit `http://localhost:8000/dashboard/`.
 
 ## Verification
 - Confirm headline recall 93.9%, precision 68.7%, accuracy 92.4%, ROC-AUC 0.9773.
 - Confirm confusion matrix TN 489, FP 42, FN 6, TP 92.
-- Move the alert threshold slider down to 0%; all 629 records should be flagged. At 100%, check the displayed count. Reset restores 134 alerts at 14.32%. Locked KPIs must remain unchanged.
+- Move the alert threshold slider down to 0%; all 629 records should be flagged. At 50%, 83 records should be flagged; at 100%, zero. Reset restores 134 alerts at 14.32%. Locked KPIs must remain unchanged.
 - Try the theme option in the dashboard toolbar, and narrow the browser to a mobile viewport.
 - The data export was reconciled against the saved 629 predictions and 14 reported metrics. Static component checks passed. Browser interaction verification remains to be completed locally because the available Chromium executable was missing in the build environment.
 

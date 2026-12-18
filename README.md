@@ -11,7 +11,7 @@ Business Analytics | University of Ghana Business School
 
 ![Model Evaluation](outputs/model_evaluation.png)
 
-[Interactive Dashboard](dashboard/index.html) |
+[Live Interactive Dashboard](https://robertson-churn-intelligence.netlify.app) |
 [Analysis Notebook](notebooks/Customer_Churn_Prediction.ipynb)
 
 ## Business Problem
